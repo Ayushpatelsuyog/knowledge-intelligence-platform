@@ -1,0 +1,102 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# --- ENVIRONMENT & SECRETS ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- BACKEND ---
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- FRONTEND ---
+# Node
+frontend/node_modules/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Next.js
+frontend/.next/
+.next/
+out/
+frontend/out/
+
+# Production builds
+frontend/build/
+build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# --- DATABASES ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- OS FILES ---
+.DS_Store
+Thumbs.db
+
+# --- LOGS ---
+*.log
+logs/
+
+# --- DOCKER (optional) ---
+# Only ignore if you have local docker overrides you don't want to commit
+# docker-compose.override.yml
+
+# --- MISC ---
+*.pem
+.vercel

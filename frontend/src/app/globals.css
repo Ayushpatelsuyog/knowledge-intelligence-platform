@@ -1,0 +1,98 @@
+/*
+  ============================================================
+  FILE: frontend/src/app/globals.css
+  PURPOSE: Global Tailwind CSS styles and CSS custom properties (design tokens)
+           for the AKIP Next.js 14 application. Defines light/dark theme variables
+           used by ShadCN UI components.
+  PRD SECTION: 12.1 (Project Structure), 12.2 (Key Pages & Components), 4.2 (Technology Stack)
+
+  WHAT TO BUILD:
+  - Tailwind directives: @tailwind base, components, utilities.
+  - CSS custom properties in :root for light mode (background, foreground, card, primary, secondary, muted, accent, destructive, border, input, ring, radius).
+  - .dark selector override for dark mode values.
+  - Base layer rules: border-border on all elements, bg-background + text-foreground on body.
+  - Optional utility classes for platform-specific needs (scrollbars, focus rings, transitions).
+
+  KEY REQUIREMENTS:
+  - Must work with ShadCN UI components which reference these CSS variables.
+  - Must support next-themes via class strategy.
+  - All colors use HSL format for Tailwind compatibility.
+  - border-border must be applied globally so component borders render correctly.
+
+  TYPES / INTERFACES:
+  - None (pure CSS). Tailwind theme is extended in tailwind.config.ts.
+
+  DEPENDENCIES (already in file):
+  - Tailwind CSS (via PostCSS)
+  - next-themes (consumed by CSS class strategy)
+
+  ACCEPTANCE CRITERIA:
+  [ ] All ShadCN UI components render with correct colors in light mode.
+  [ ] All ShadCN UI components render with correct colors in dark mode.
+  [ ] border-border is applied to * selector so Table, Card, Dialog borders show.
+  [ ] body applies bg-background and text-foreground.
+  [ ] No visual regressions across auth and dashboard routes.
+
+  TODO: Replace all stub code below with full working implementation.
+  ============================================================
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,67 @@
+// FILE: frontend/tsconfig.json
+// PURPOSE: TypeScript compiler configuration for the Next.js 14 App Router frontend with strict mode, path aliases, and modern module resolution.
+//
+// PRD SECTION: 12.1 Project Structure, 4.2 Technology Stack (Frontend: Next.js 14, TypeScript)
+//
+// WHAT TO BUILD:
+//   - Target ES2020 with DOM and ESNext libs.
+//   - Enable strict mode, isolatedModules, and noEmit for Next.js.
+//   - Use "bundler" moduleResolution for modern package compatibility.
+//   - Configure jsx as "preserve" for Next.js to handle JSX transformation.
+//   - Set up path alias "@/*" mapping to "./src/*".
+//   - Allow JS files and JSON modules.
+//   - Skip lib check for faster builds.
+//   - Include next-env.d.ts and all .ts/.tsx files under src/ and .next/types/.
+//
+// KEY REQUIREMENTS:
+//   - Must be compatible with Next.js 14 App Router and ShadCN UI.
+//   - Strict mode must be enabled to catch potential issues early.
+//   - Path alias @/* must resolve for all imports in src/.
+//   - Must not emit compiled files (Next.js handles compilation).
+//   - Should include incremental builds for faster dev rebuilds.
+//
+// TYPES / INTERFACES:
+//   - Standard tsconfig schema; no custom types required.
+//
+// DEPENDENCIES:
+//   - typescript
+//   - next (provides next-env.d.ts)
+//
+// ACCEPTANCE CRITERIA:
+//   [ ] Compiler target is ES2020.
+//   [ ] strict, noEmit, isolatedModules, and jsx preserve are enabled.
+//   [ ] moduleResolution is set to "bundler".
+//   [ ] Path alias @/* resolves to ./src/*.
+//   [ ] Includes all necessary file globs (src/**/*.ts, src/**/*.tsx, .next/types/**/*.ts).
+//   [ ] Excludes node_modules to avoid type checking dependencies.
+//   [ ] Builds successfully with next build.
+//
+// TODO: Replace all stub code below with full working implementation.
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
